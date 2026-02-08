@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="p-5 ">
+
+    <section id="hero">
+        <div class="flex justify-center"><h1 class="text-5xl font-bold text-center p-5 leading-relaxed max-w-[1000px]">Generate Secure,Strong,Unique and Random Passwords for Free always</h1></div>
+        <p class="text-2xl text-gray-800 text-center p-5 mb-5 ">Secure passwords made simple</p>
+
+        <div class="bg-gray-100 p-5 rounded max-w-[1250px] m-auto ">
+
+                <div class="flex gap-2 mb-3 items-center">
+                    <p class="text-l font-bold">Password Strength:</p>
+                    <p class="font-bold" id="strength"></p>
+                </div>
+
+                <div class="p-5 border border-2 bg-white border-black rounded mb-1">
+                    <h1 class="text-2xl font-bold text-center" id="output">Password</h1>
+                </div>
+
+                <div class="flex justify-center items-center p-3"><button id="copyBtn" class="py-2 px-4 bg-blue-800 rounded-full font-bold text-white ">
+                    <ion-icon class="text-xl" name="copy-outline"></ion-icon>
+                    Copy 
+                    </button></div>
+
+                <div class="flex gap-5  items-center justify-center items-center ">
+                    <h3 class="text-[17px] font-bold ">Password Length: </h3>
+                    <input type="range" min="1" max="100" value="12" id="slider">
+                    <input class="rounded-full px-3 py-2  w-[80px] " type="number" min="1" max="100" id="input">
+                </div>
+                
+                <div class="flex gap-5 justify-center p-3">
+                    <div>
+                    <input type="checkbox" id="Lowercase">
+                    <label>Lowercase Letters</label>
+                    </div>
+                    
+                    <div>
+                        <input type="checkbox" id="Uppercase">
+                        <label>Uppercase Letters</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" id="Numbers">
+                        <label>Numbers</label>
+                    </div>
+
+                    <div>
+                        <input type="checkbox" id="Symbols">
+                        <label>Symbols</label>
+                    </div>
+                </div>
+
+            <div class="flex justify-center"><button class="bg-gray-700 text-white px-4 py-2 font-bold rounded hover:text-blue-700 hover:bg-blue-300 flex items-center" onclick="generatePassword()">Generate</button></div>
+
+        </div>
+    </section>
+
+    <section id="strength" class="p-5">
+        <h1 class="text-3xl font-bold">What makes a strong password?</h1>
+
+        <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 p-5  ">
+
+              <!-- Length -->
+                <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm w-full">
+                    <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-solid fa-arrows-left-right text-3xl text-blue-600 bg-blue-50 p-3 rounded-xl"></i>
+                    <h3 class="text-xl font-semibold text-gray-900">Length</h3>
+                    </div>
+
+                    <p class="text-gray-700 leading-relaxed">
+                    The most important factor in password strength is length. Longer passwords take dramatically more time and computing power to crack, even if they look simple. Aim for at least 12–16 characters, and go even longer when possible. Every extra character multiplies the number of possible combinations, making your password far more resistant to guessing and brute-force attacks.
+                    </p>
+                </div>
+
+                <!-- Randomness & Uniqueness -->
+                <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm w-full">
+                    <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-solid fa-shuffle text-3xl text-purple-600 bg-purple-50 p-3 rounded-xl"></i>
+                    <h3 class="text-xl font-semibold text-gray-900">Randomness & Uniqueness</h3>
+                    </div>
+
+                    <p class="text-gray-700 leading-relaxed">
+                    A strong password should be completely unique and unpredictable. Avoid names, dates, and real words that could be linked to you, because attackers often try those first. Instead, use a random mix of characters or a passphrase made from unrelated words. The more unexpected your password is, the harder it becomes for anyone else to guess.
+                    </p>
+                </div>
+
+                <!-- Complexity -->
+                <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm w-full">
+                    <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-brands fa-battle-net text-3xl text-green-600 bg-green-50 p-3 rounded-xl"></i>
+                    <h3 class="text-xl font-semibold text-gray-900">Complexity</h3>
+                    </div>
+
+                    <p class="text-gray-700 leading-relaxed">
+                    Complexity adds another layer of protection. Mixing uppercase and lowercase letters, numbers, and special symbols makes your password harder to break with automated tools. While complexity alone doesn’t guarantee strength, combining it with good length and randomness significantly increases your overall security.
+                    </p>
+                </div>
+
+                <!-- Avoid Reuse -->
+                <div class="p-6 bg-white border border-gray-200 rounded-2xl shadow-sm w-full">
+                    <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-solid fa-ban text-3xl text-red-600 bg-red-50 p-3 rounded-xl"></i>
+                    <h3 class="text-xl font-semibold text-gray-900">Avoid Reuse</h3>
+                    </div>
+
+                    <p class="text-gray-700 leading-relaxed">
+                    Reusing the same password across different accounts is one of the biggest security risks. If just one website is hacked, attackers can try that same password everywhere else. Always use a different password for every account, especially for important services like email, banking, and social media. This way, one breach won’t put your entire digital life at risk.
+                    </p>
+                </div>
+
+        </div>
+
+    </section> 
+
+    <section id="faq">
+
+        <h1 class="text-4xl text-center font-bold">FAQ's</h1>
+       
+        <div class="space-y-3 p-10">
+            <div>
+                <div class="p-5 bg-gray-700 font-semibold text-white hover:cursor-pointer"
+                    onclick="showFAQ('info-1')">
+                <h3>Why should you use a password generator?</h3>
+                </div>
+                <div class="p-5 bg-gray-300 hidden " id="info-1">
+                <p>
+                    A password generator helps you create strong, random passwords that are
+                    much harder to crack than ones you make yourself.
+                </p>
+                </div>
+            </div>
+
+            <div>
+                <div class="p-5 bg-gray-700 font-semibold text-white hover:cursor-pointer"
+                    onclick="showFAQ('info-2')">
+                <h3>Is it safe to use a password generator?</h3>
+                </div>
+                <div class="p-5 bg-gray-200 hidden" id="info-2">
+                <p>
+                    Yes. The passwords are generated instantly on your device and are not
+                    stored or shared anywhere.
+                </p>
+                </div>
+            </div>
+
+            <div>
+                <div class="p-5 bg-gray-700 text-white hover:cursor-pointer font-semibold"
+                    onclick="showFAQ('info-3')">
+                <h3>What makes a strong password?</h3>
+                </div>
+                <div class="p-5 bg-gray-200 hidden" id="info-3">
+                <p>
+                    Strong passwords are long, random, and unique — usually with a mix of
+                    letters, numbers, and symbols.
+                </p>
+                </div>
+            </div>
+
+            <div>
+                <div class="p-5 bg-gray-700 text-white hover:cursor-pointer font-semibold"
+                    onclick="showFAQ('info-4')">
+                <h3>Should I reuse my passwords?</h3>
+                </div>
+                <div class="p-5 bg-gray-200 hidden" id="info-4">
+                <p>
+                    No. If one site gets hacked, all your other accounts can be exposed.
+                    Always use a different password for every account.
+                </p>
+                </div>
+            </div>
+
+            <div>
+                <div class="p-5 bg-gray-700 text-white hover:cursor-pointer font-semibold"
+                    onclick="showFAQ('info-5')">
+                <h3>How long should my password be?</h3>
+                </div>
+                <div class="p-5 bg-gray-200 hidden" id="info-5">
+                <p>
+                    At least 12–16 characters is recommended. Longer passwords are much
+                    harder to break.
+                </p>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+    
+    <script src="app.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://kit.fontawesome.com/27dfd8c49e.js" crossorigin="anonymous"></script>
+</body>
+</html>
